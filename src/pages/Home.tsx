@@ -8,15 +8,16 @@ import { IonRouterOutlet, IonTabBar, IonTitle, IonToolbar } from '@ionic/react';
 import { bookmarkOutline, search, starOutline } from 'ionicons/icons';
 import { Route } from 'react-router';
 
-import Favorites from './home-tabs/Favorites';
-import Feed from './home-tabs/Feed';
-import Search from './home-tabs/Search';
+import Favotire from "./home-tabs/Favorite";
+import Feed from "./home-tabs/Feed";
+import Search from "./home-tabs/Search";
+import Favorites from './home-tabs/Favorite';
 
 const Home: React.FC = () => {
   const tabs = [
-    {name:'feed',tab:'feed',url:'app/home/feed',icon:bookmarkOutline},
-    {name:'search',tab:'search',url:'app/home/search',icon:search},    
-    {name:'favorites',tab:'favorites',url:'app/home/favorites',icon:starOutline},
+    {name:'feed',tab:'feed',url:'./app/home-tabs/feed',icon:bookmarkOutline},
+    {name:'search',tab:'search',url:'./app/home-tabs/search',icon:search},    
+    {name:'favorites',tab:'favorites',url:'./app/home-tabs/favorites',icon:starOutline},
   ]
 
   return (
