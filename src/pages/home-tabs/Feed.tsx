@@ -4,9 +4,9 @@ import { chatboxEllipsesOutline, shareOutline, thumbsUpOutline} from 'ionicons/i
 const Feed: React.FC = () => {
 
   const games = [
-    {name: 'Pokemon Yellow'},
-    {name: 'Pokemon Red'},
-    {name: 'Pokemon Blue'}
+    {name: 'gta'},
+    {name: 'Pac man'},
+    {name: 'pokemon'}
   ]
 
 
@@ -15,19 +15,22 @@ const Feed: React.FC = () => {
       <IonHeader>
         <IonToolbar>
           <IonButtons slot="start">
-            <IonMenuButton></IonMenuButton>
-            <IonTitle>Feed</IonTitle>
+              <IonMenuButton></IonMenuButton>
           </IonButtons>
-
+          <IonTitle>Feed</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent className="ion-padding">
-        <IonList>
+      <IonContent>
+          <IonList className="ion-padding">
+            {games.map((item,index)=>(
+              <IonItem>
+
           <IonCard>
+            
       <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/card-media.png" />
       <IonCardHeader>
-        <IonCardTitle>Card Title</IonCardTitle>
-        <IonCardSubtitle>Card Subtitle</IonCardSubtitle>
+        <IonCardTitle><IonLabel>{item.name}</IonLabel></IonCardTitle>
+        <IonCardSubtitle>card subtitle</IonCardSubtitle>
       </IonCardHeader>
 
       <IonCardContent>Here's a small text description for the card content. Nothing more, nothing less.</IonCardContent>
@@ -36,17 +39,31 @@ const Feed: React.FC = () => {
 
           <IonCol>
             <IonButton fill="clear">
-              <IonIcon icon="thumbsUpOutline">             </IonIcon>
-              <IonLabel >
-              </IonLabel>
+              <IonIcon icon="thumbsUpOutline"></IonIcon>
+              <IonLabel style={{marginLeft: '5px'}}>Like</IonLabel>
             </IonButton>
+          </IonCol>
+
+           <IonCol>
+              <IonButton fill="clear">
+              <IonIcon icon="chatboxOutLine"></IonIcon>
+              <IonLabel style={{marginLeft: '5px'}}>Comment</IonLabel>
+              </IonButton>
+          </IonCol>
+
+          <IonCol>
+          <IonButton fill="clear">
+             <IonIcon icon="shareOutLine"></IonIcon>
+             <IonLabel style={{marginLeft: '5px'}}>Share</IonLabel>
+             </IonButton>
           </IonCol>
             
         </IonRow>
       </IonGrid>
     </IonCard>
 
-
+              </IonItem>
+            ))}
         </IonList>
       </IonContent>
     </IonPage>

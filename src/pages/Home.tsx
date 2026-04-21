@@ -8,16 +8,15 @@ import { IonRouterOutlet, IonTabBar, IonTitle, IonToolbar } from '@ionic/react';
 import { bookmarkOutline, search, starOutline } from 'ionicons/icons';
 import { Route } from 'react-router';
 
-import Favotire from "./home-tabs/Favorite";
 import Feed from "./home-tabs/Feed";
 import Search from "./home-tabs/Search";
-import Favorites from './home-tabs/Favorite';
+import Favorite from "./home-tabs/Favorite";
 
 const Home: React.FC = () => {
   const tabs = [
-    {name:'feed',tab:'feed',url:'./app/home-tabs/feed',icon:bookmarkOutline},
-    {name:'search',tab:'search',url:'./app/home-tabs/search',icon:search},    
-    {name:'favorites',tab:'favorites',url:'./app/home-tabs/favorites',icon:starOutline},
+    {name:'Feed',tab:'feed',url:'/app/home/feed',icon:bookmarkOutline},
+    {name:'Search',tab:'search',url:'/app/home/search',icon:search},     
+    {name:'Favorites',tab:'favorites',url:'/app/home/favorites',icon:starOutline},
   ]
 
   return (
@@ -39,13 +38,13 @@ const Home: React.FC = () => {
               )};
           </IonTabBar>
           <IonRouterOutlet>
-            <Route exact path="/app/home/feed" component={Feed}/>
+            <Route exact path="/app/home/Feed" component={Feed}/>
             <Route exact path="/app">
-            <Route exact path="/app/home/feed" />
+            <Route exact path="/app/home/Feed" />
             </Route>
 
-            <Route exact path="/app/home/search" component={Search}/>
-            <Route exact path="/app/home/favorites" component={Favorites}/>
+            <Route exact path="/app/home/Search" component={Search}/>
+            <Route exact path="/app/home/Favorite" component={Favorite}/>
            
           </IonRouterOutlet>
         </IonTabs>
