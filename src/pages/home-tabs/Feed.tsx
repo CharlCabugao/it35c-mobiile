@@ -25,9 +25,8 @@ const Feed: React.FC = () => {
             {games.map((item,index)=>(
               <IonItem>
 
-                
-
           <IonCard>
+
             
       <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/card-media.png" />
       <IonCardHeader>
