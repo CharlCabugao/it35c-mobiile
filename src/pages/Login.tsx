@@ -1,4 +1,6 @@
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonButton, IonContent, useIonRouter } from '@ionic/react';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonButton, IonContent, useIonRouter, IonIcon } from '@ionic/react';
+import { supabase } from '../components/lib/supabaseClient';
+import { logoGoogle } from 'ionicons/icons';
 
 const Login: React.FC = () => {
   const navigation = useIonRouter();
@@ -6,6 +8,15 @@ const Login: React.FC = () => {
   const dologin = () => {
     navigation.push('/app', 'forward', 'replace');
   }
+
+  const signinwithgoogle = async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/app`
+      }
+    });
+  };
 
 
 return (
@@ -21,7 +32,8 @@ return (
     <IonContent className="ion-padding">
 
       <IonButton expand="full" onClick={()=> dologin()}>
-        Login
+        <IonIcon icon={logoGoogle} />
+        continue with google
       </IonButton>
     
     </IonContent>
